@@ -38,6 +38,10 @@ def validate_entry(entry: str) -> None:
     if entry != entry.strip() or "  " in entry:
         raise ValueError("entry must not have padded spacing")
     entry.encode("utf-8")
+    if not entry.endswith("."):
+        raise ValueError("entry must close as one finished line")
+    if "!" in entry:
+        raise ValueError("entry must land without shouting")
     if "nasi goreng" not in entry:
         raise ValueError("entry must name the dish")
     if "kecap manis" not in entry or "30 seconds" not in entry:
